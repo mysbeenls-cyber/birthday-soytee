@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday Best Friend</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --pink-light: #ffd6e0;
+      --pink-mid: #ffb3c6;
+      --pink-deep: #c2185b;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 50%, #f48fb1 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-family: 'Quicksand', sans-serif;
+      padding: 24px 16px 48px;
+      overflow-x: hidden;
+    }
+
+    /* CONFETTI */
+    .confetti-container { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+    .confetti { position: absolute; border-radius: 2px; animation: fall linear infinite; opacity: 0.8; }
+    @keyframes fall {
+      0%   { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(720deg); opacity: 0.2; }
+    }
+
+    /* CARD */
+    .card {
+      position: relative; z-index: 10;
+      background: var(--pink-light);
+      border-radius: 32px;
+      padding: 40px 44px 36px;
+      width: clamp(300px, 92vw, 520px);
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(194,24,91,0.18), 0 4px 16px rgba(194,24,91,0.10);
+      animation: cardIn 0.8s cubic-bezier(0.34,1.56,0.64,1) both;
+    }
+    @keyframes cardIn {
+      from { transform: scale(0.75) translateY(60px); opacity: 0; }
+      to   { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    /* CAKE */
+    .cake-svg {
+      width: 155px; height: 175px;
+      filter: drop-shadow(0 8px 16px rgba(93,64,55,0.25));
+      animation: float 3s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50%     { transform: translateY(-10px); }
+    }
+
+    /* TITLE */
+    .title {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.75rem, 5.5vw, 2.5rem);
+      color: var(--pink-deep);
+      margin-top: 12px;
+      line-height: 1.25;
+      text-shadow: 2px 2px 6px rgba(255,255,255,0.7);
+    }
+
+    /* FORM */
+    .form-wrap { margin-top: 22px; display: flex; flex-direction: column; gap: 10px; }
+
+    input.field {
+      border: 2px solid var(--pink-mid);
+      border-radius: 50px;
+      padding: 11px 22px;
+      font-size: 0.93rem;
+      font-family: 'Quicksand', sans-serif;
+      background: white; color: #555; outline: none; text-align: center;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    input.field:focus {
+      border-color: var(--pink-deep);
+      box-shadow: 0 0 0 4px rgba(194,24,91,0.12);
+    }
+
+    .send-btn {
+      background: linear-gradient(135deg, #e91e8c, var(--pink-deep));
+      color: white; border: none; border-radius: 50px;
+      padding: 12px 32px; font-size: 0.93rem;
+      font-family: 'Quicksand', sans-serif; font-weight: 600;
+      cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 14px rgba(194,24,91,0.35);
+    }
+    .send-btn:hover  { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(194,24,91,0.4); }
+    .send-btn:active { transform: translateY(1px); }
+    .send-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+    /* WISH BOARD */
+    .wish-board {
+      position: relative; z-index: 10;
+      margin-top: 22px;
+      width: clamp(300px, 92vw, 520px);
+    }
+
+    .board-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.45rem; color: #ad1457;
+      text-align: center; margin-bottom: 14px;
+      text-shadow: 1px 1px 4px rgba(255,255,255,0.6);
+    }
+
+    .wish-list {
+      display: flex; flex-direction: column; gap: 11px;
+      max-height: 400px; overflow-y: auto; padding-right: 4px;
+    }
+    .wish-list::-webkit-scrollbar { width: 5px; }
+    .wish-list::-webkit-scrollbar-thumb { background: var(--pink-mid); border-radius: 10px; }
+
+    .wish-item {
+      background: white; border-radius: 18px;
+      padding: 13px 18px;
+      box-shadow: 0 4px 12px rgba(194,24,91,0.09);
+      text-align: left;
+      animation: wishIn 0.4s ease both;
+    }
+    @keyframes wishIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .wish-sender { font-size: 0.77rem; color: var(--pink-deep); font-weight: 600; margin-bottom: 4px; opacity: 0.75; }
+    .wish-text   { font-size: 0.93rem; color: #444; line-height: 1.5; }
+    .wish-time   { font-size: 0.70rem; color: #bbb; margin-top: 5px; text-align: right; }
+
+    .empty-msg   { text-align: center; color: #c2185b99; font-size: 0.88rem; padding: 20px 0; }
+    .loading-msg { text-align: center; color: #c2185b88; font-size: 0.85rem; padding: 16px 0; }
+
+    /* HEARTS */
+    .heart {
+      position: fixed; font-size: 1.6rem; pointer-events: none; z-index: 99;
+      animation: heartUp 1.4s ease-out forwards;
+    }
+    @keyframes heartUp {
+      0%   { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-220px) scale(1.5); opacity: 0; }
+    }
+
+    /* TOAST */
+    .toast {
+      position: fixed; bottom: 28px; left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #c2185b; color: white;
+      padding: 11px 26px; border-radius: 50px;
+      font-size: 0.88rem; font-weight: 600;
+      font-family: 'Quicksand', sans-serif;
+      box-shadow: 0 6px 20px rgba(194,24,91,0.4);
+      transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+      z-index: 200;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+
+<div class="confetti-container" id="confetti"></div>
+
+<!-- Card -->
+<div class="card">
+  <svg class="cake-svg" viewBox="0 0 180 200" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="90" cy="175" rx="72" ry="10" fill="rgba(93,64,55,0.15)"/>
+    <rect x="22" y="120" width="136" height="54" rx="10" fill="#5d4037"/>
+    <path d="M22 130 Q35 118 48 130 Q61 118 74 130 Q87 118 100 130 Q113 118 126 130 Q139 118 152 130 Q158 120 158 130 V120 H22 Z" fill="#f5f5dc"/>
+    <ellipse cx="90" cy="120" rx="68" ry="12" fill="#f5f5dc"/>
+    <rect x="40" y="138" width="12" height="5" rx="2" fill="#e91e8c" transform="rotate(-20 40 138)"/>
+    <rect x="70" y="152" width="12" height="5" rx="2" fill="#f06292" transform="rotate(15 70 152)"/>
+    <rect x="105" y="140" width="12" height="5" rx="2" fill="#c2185b" transform="rotate(-10 105 140)"/>
+    <rect x="130" y="155" width="10" height="4" rx="2" fill="#e91e8c" transform="rotate(25 130 155)"/>
+    <rect x="55"  y="158" width="10" height="4" rx="2" fill="#ad1457" transform="rotate(-30 55 158)"/>
+    <rect x="83" y="68" width="14" height="52" rx="5" fill="#f8bbd0"/>
+    <rect x="83" y="68" width="14" height="10" rx="3" fill="#f48fb1"/>
+    <line x1="90" y1="68" x2="90" y2="58" stroke="#555" stroke-width="2" stroke-linecap="round"/>
+    <g>
+      <ellipse cx="90" cy="50" rx="7" ry="11" fill="#ffd54f"/>
+      <ellipse cx="90" cy="53" rx="4" ry="7"  fill="#ff8f00"/>
+      <ellipse cx="90" cy="56" rx="2" ry="4"  fill="#fff9c4"/>
+    </g>
+    <ellipse cx="90" cy="120" rx="20" ry="5" fill="rgba(255,213,79,0.3)"/>
+  </svg>
+
+  <div class="title">Happy Birthday Best Friend! 🎂</div>
+
+  <div class="form-wrap">
+    <input class="field" id="senderInput" type="text" placeholder="ชื่อของคุณ (ไม่บังคับ)"/>
+    <input class="field" id="wishInput"   type="text" placeholder="คำอวยพรให้โซ้ย 💕"/>
+    <button class="send-btn" id="sendBtn" onclick="sendWish()">💌 ส่งคำอวยพร</button>
+  </div>
+</div>
+
+<!-- Wish Board -->
+<div class="wish-board">
+  <div class="board-title">💌 คำอวยพรจากทุกคน</div>
+  <div class="wish-list" id="wishList">
+    <div class="loading-msg">กำลังโหลด...</div>
+  </div>
+</div>
+
+<div class="toast" id="toast">✅ ส่งคำอวยพรแล้ว!</div>
+
+<script>
+  /* ── Confetti ── */
+  const palette = ['#e91e8c','#f48fb1','#ffd54f','#f06292','#fff','#ad1457','#c2185b','#ff80ab'];
+  const cEl = document.getElementById('confetti');
+  for (let i = 0; i < 55; i++) {
+    const d = document.createElement('div');
+    d.className = 'confetti';
+    d.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*-60}px;
+      background:${palette[Math.floor(Math.random()*palette.length)]};
+      width:${6+Math.random()*10}px;height:${6+Math.random()*10}px;
+      border-radius:${Math.random()>.5?'50%':'2px'};
+      animation-duration:${3+Math.random()*5}s;animation-delay:${Math.random()*4}s;`;
+    cEl.appendChild(d);
+  }
+
+  /* ── Storage (shared = true → ทุกคนเห็น) ── */
+  const KEY = 'birthday_wishes_soy_v1';
+
+  async function loadWishes() {
+    try {
+      const r = await window.storage.get(KEY, true);
+      return r ? JSON.parse(r.value) : [];
+    } catch { return []; }
+  }
+
+  async function saveWishes(wishes) {
+    await window.storage.set(KEY, JSON.stringify(wishes), true);
+  }
+
+  /* ── Render ── */
+  function esc(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  function renderWishes(wishes) {
+    const list = document.getElementById('wishList');
+    if (!wishes.length) {
+      list.innerHTML = '<div class="empty-msg">ยังไม่มีคำอวยพร… เป็นคนแรกเลยนะ! 🌸</div>';
+      return;
+    }
+    list.innerHTML = [...wishes].reverse().map(w => `
+      <div class="wish-item">
+        <div class="wish-sender">💖 ${esc(w.sender || 'ไม่ระบุชื่อ')}</div>
+        <div class="wish-text">${esc(w.text)}</div>
+        <div class="wish-time">${w.time}</div>
+      </div>`).join('');
+  }
+
+  /* ── Send ── */
+  async function sendWish() {
+    const sender = document.getElementById('senderInput').value.trim();
+    const text   = document.getElementById('wishInput').value.trim();
+    if (!text) { document.getElementById('wishInput').focus(); return; }
+
+    const btn = document.getElementById('sendBtn');
+    btn.disabled = true; btn.textContent = '⏳ กำลังส่ง...';
+
+    const time = new Date().toLocaleString('th-TH', { dateStyle:'short', timeStyle:'short' });
+    const wishes = await loadWishes();
+    wishes.push({ sender, text, time });
+    await saveWishes(wishes);
+    renderWishes(wishes);
+
+    document.getElementById('wishInput').value  = '';
+    document.getElementById('senderInput').value = '';
+    btn.disabled = false; btn.textContent = '💌 ส่งคำอวยพร';
+
+    for (let i = 0; i < 12; i++) setTimeout(spawnHeart, i * 80);
+
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2500);
+  }
+
+  /* ── Hearts ── */
+  function spawnHeart() {
+    const h = document.createElement('div');
+    h.className = 'heart';
+    h.textContent = ['💖','💗','💓','💝'][Math.floor(Math.random()*4)];
+    h.style.cssText = `left:${20+Math.random()*60}%;bottom:${15+Math.random()*30}%;`;
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 1500);
+  }
+
+  /* ── Init + auto-refresh 15s ── */
+  async function refresh() { renderWishes(await loadWishes()); }
+  refresh();
+  setInterval(refresh, 15000);
+
+  document.getElementById('wishInput').addEventListener('keydown', e => { if (e.key==='Enter') sendWish(); });
+</script>
+</body>
+</html>
